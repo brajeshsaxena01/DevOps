@@ -1,0 +1,89 @@
+{
+  "fetchedAt": "2026-12-18T06:49:18.335Z",
+  "leetcode": {
+    "username": "brajeshsaxena01",
+    "solved": 237,
+    "total": 4143,
+    "difficulty": [
+      {
+        "name": "Easy",
+        "solved": 152,
+        "total": 980
+      },
+      {
+        "name": "Medium",
+        "solved": 77,
+        "total": 2162
+      },
+      {
+        "name": "Hard",
+        "solved": 8,
+        "total": 1001
+      }
+    ],
+    "topics": [
+      {
+        "name": "Array",
+        "solved": 144
+      },
+      {
+        "name": "Hash Table",
+        "solved": 69
+      },
+      {
+        "name": "String",
+        "solved": 66
+      },
+      {
+        "name": "Sorting",
+        "solved": 36
+      },
+      {
+        "name": "Two Pointers",
+        "solved": 35
+      },
+      {
+        "name": "Math",
+        "solved": 33
+      },
+      {
+        "name": "Stack",
+        "solved": 30
+      },
+      {
+        "name": "Binary Search",
+        "solved": 25
+      }
+    ],
+    "languages": [
+      {
+        "name": "JavaScript",
+        "solved": 240
+      },
+      {
+        "name": "Python3",
+        "solved": 1
+      }
+    ]
+  },
+  "github": {
+    "username": "brajeshsaxena01",
+    "repos": 53,
+    "since": 2021,
+    "languages": [
+      {
+        "name": "JavaScript",
+        "solved": 14
+      },
+      {
+        "name": "HTML",
+        "solved": 9
+      },
+      {
+        "name": "CSS",
+        "solved": 1
+      }
+    ],
+    "lastPush": "2026-01-23T08:35:32Z"
+  }
+}

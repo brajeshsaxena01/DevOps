@@ -1,6 +1,6 @@
 import { HeroStage } from "@/components/three/HeroStage";
 import { InfrastructureStill } from "@/components/three/InfrastructureStill";
-import { ButtonLink } from "@/components/ui/ButtonLink";
+import { ButtonLink, newTab } from "@/components/ui/ButtonLink";
 import { Terminal } from "@/components/ui/Terminal";
 import { facts, profile } from "@/data/profile";
 import { tour } from "@/data/tour";
@@ -34,8 +34,12 @@ function Introduction() {
         <ButtonLink href="#contact">Let&apos;s connect</ButtonLink>
       </div>
       <p className="mt-5 flex gap-6 text-sm">
-        <a href={profile.links.github} className={textLink}>GitHub</a>
-        <a href={profile.links.linkedin} className={textLink}>LinkedIn</a>
+        <a href={profile.links.github} {...newTab(profile.links.github)} className={textLink}>
+          GitHub<span className="sr-only"> (opens in a new tab)</span>
+        </a>
+        <a href={profile.links.linkedin} {...newTab(profile.links.linkedin)} className={textLink}>
+          LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+        </a>
       </p>
     </div>
   );

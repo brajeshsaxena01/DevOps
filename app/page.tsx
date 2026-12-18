@@ -7,6 +7,7 @@ import { Pipeline } from "@/components/sections/Pipeline";
 import { Principles } from "@/components/sections/Principles";
 import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
+import { Stats } from "@/components/sections/Stats";
 import { Navbar } from "@/components/ui/Navbar";
 
 export default function Page() {
@@ -22,6 +23,7 @@ export default function Page() {
         <Pipeline />
         <Projects />
         <Principles />
+        <Stats />
         <Contact />
       </main>
     </>

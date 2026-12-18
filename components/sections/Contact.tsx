@@ -1,4 +1,4 @@
-import { ButtonLink } from "@/components/ui/ButtonLink";
+import { ButtonLink, newTab } from "@/components/ui/ButtonLink";
 import { ContactForm } from "@/components/ui/ContactForm";
 import { Waves } from "@/components/water/Waves";
 import { profile } from "@/data/profile";
@@ -38,7 +38,12 @@ export function Contact() {
           <p>{profile.name}</p>
           <ul className="flex gap-6">
             {links.map(({ label, href }) => (
-              <li key={label}><a href={href} className="block py-2 underline-offset-4 hover:text-ink hover:underline">{label}</a></li>
+              <li key={label}>
+                <a href={href} {...newTab(href)} className="block py-2 underline-offset-4 hover:text-ink hover:underline">
+                  {label}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
             ))}
           </ul>
         </footer>

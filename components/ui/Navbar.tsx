@@ -12,6 +12,7 @@ const items = [
   { id: "experience", label: "Experience" },
   { id: "infrastructure", label: "Infrastructure" },
   { id: "projects", label: "Projects" },
+  { id: "stats", label: "Stats" },
   { id: "contact", label: "Contact" },
 ];
 const ids = items.map((item) => item.id);
@@ -51,27 +52,27 @@ export function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3">
       <nav
         aria-label="Main"
-        className={`mx-auto max-w-[76rem] rounded-2xl border px-2 transition-colors duration-300 sm:px-5 lg:px-[39px] ${
+        className={`mx-auto max-w-[76rem] rounded-2xl border px-2 transition-colors duration-300 sm:px-5 lg:px-5 xl:px-[39px] ${
           solid ? "border-line bg-graphite/85 shadow-lg shadow-black/10 backdrop-blur-xl" : "border-transparent"
         }`}
       >
-        <div className="flex h-14 items-center justify-between gap-3 sm:gap-6">
+        <div className="flex h-14 items-center justify-between gap-3 sm:gap-6 lg:gap-3 xl:gap-6">
           <a href="#home" className="whitespace-nowrap font-display text-base sm:text-lg font-medium" onClick={() => setOpen(false)}>
             Brajesh Saxena
           </a>
 
-          <ul className="hidden items-center gap-1 lg:flex">
+          <ul className="hidden items-center gap-0 lg:flex xl:gap-1">
             {items.map(({ id, label }) => (
               <li key={id}>
                 <a
                   href={`#${id}`}
                   aria-current={active === id ? "true" : undefined}
-                  className="group relative block px-3 py-2 text-sm text-muted transition-colors hover:text-ink aria-[current]:text-ink"
+                  className="group relative block px-2.5 py-2 xl:px-3 text-sm text-muted transition-colors hover:text-ink aria-[current]:text-ink"
                 >
                   {label}
                   <span
                     aria-hidden
-                    className="absolute inset-x-3 bottom-1 h-0.5 origin-left scale-x-0 rounded-full bg-network transition-transform duration-300 group-hover:scale-x-50 group-aria-[current]:scale-x-100"
+                    className="absolute inset-x-2.5 bottom-1 xl:inset-x-3 h-0.5 origin-left scale-x-0 rounded-full bg-network transition-transform duration-300 group-hover:scale-x-50 group-aria-[current]:scale-x-100"
                   />
                 </a>
               </li>
