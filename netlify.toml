@@ -1,0 +1,13 @@
+[build]
+  command = "npm run build"
+  publish = "out"
+
+# Next.js 16 needs Node 20.9 or newer; pin it so builds don't change underneath.
+[build.environment]
+  NODE_VERSION = "22"
+
+# The generated social image has no file extension, so its type must be set.
+[[headers]]
+  for = "/opengraph-image"
+  [headers.values]
+    Content-Type = "image/png"

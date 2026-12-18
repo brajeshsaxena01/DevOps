@@ -1,0 +1,25 @@
+# Dependencies (Netlify installs them from package-lock.json)
+node_modules
+
+# Build output (Netlify builds it fresh)
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+
+# Secrets and local Netlify settings
+.env*
+.netlify
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode
+.idea
+*.swp

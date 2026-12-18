@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+@theme {
+  /* Dark theme. "navy" is the page and "graphite" a raised surface in both themes. */
+  --color-navy: #13213c;
+  --color-graphite: #1e2f52;
+  --color-ink: #f8fafc;
+  --color-muted: #c9d6ea;
+  --color-line: rgb(214 230 255 / 0.2);
+  --color-track: rgb(4 10 24 / 0.6);
+  --color-danger: #fda4af;
+  --color-field: rgb(214 230 255 / 0.38);
+  /* Colour carries meaning: traffic, cloud resources, automation. */
+  --color-network: #22d3ff;
+  --color-cloud: #ffac33;
+  --color-automation: #bba4ff;
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-grotesk), var(--font-inter), sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --device: linear-gradient(168deg, #46587c, #2d3d60 46%, #263555);
+  --device-edge: rgb(214 230 255 / 0.2);
+  --device-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.24), inset 0 -1px 0 rgb(0 0 0 / 0.25), 0 5px 0 -1px #17233f, 0 6px 0 -1px #3c4e75,
+    0 18px 26px -8px rgb(3 9 24 / 0.6);
+  --well: #16264a;
+  --well-edge: rgb(214 230 255 / 0.14);
+  --well-shadow: inset 0 2px 10px rgb(3 9 24 / 0.55), 0 1px 0 rgb(255 255 255 / 0.1);
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --color-navy: #eaf3fb;
+  --color-graphite: #ffffff;
+  --color-ink: #0c1a33;
+  --color-muted: #42536d;
+  --color-line: rgb(20 52 94 / 0.2);
+  --color-track: rgb(20 52 94 / 0.18);
+  --color-danger: #be123c;
+  --color-field: rgb(20 52 94 / 0.5);
+  --color-network: #00679a;
+  --color-cloud: #9c4a00;
+  --color-automation: #6735cf;
+  --device: linear-gradient(168deg, #ffffff, #f3f8fd 46%, #e3edf7);
+  --device-edge: rgb(20 52 94 / 0.16);
+  --device-shadow:
+    inset 0 1px 0 #ffffff, 0 5px 0 -1px #c3d4e6, 0 6px 0 -1px #a9bfd6, 0 18px 26px -10px rgb(24 64 112 / 0.35);
+  --well: #f4f9fd;
+  --well-edge: rgb(20 52 94 / 0.18);
+  --well-shadow: inset 0 2px 8px rgb(24 64 112 / 0.16), 0 1px 0 #ffffff;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+    background: var(--color-navy);
+  }
+
+  /* No background here: it would cover the water, which sits behind the page. */
+  body {
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p,
+  dd,
+  li {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-network);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--color-network);
+    color: var(--color-navy);
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+/* Packets travelling along the connections in the infrastructure drawing. */
+.packets {
+  stroke-dasharray: 5 19;
+  animation: packets 1.6s linear infinite;
+}
+
+@keyframes packets {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.terminal-type {
+  display: inline-block;
+  animation: terminal-type var(--d) steps(var(--n)) var(--at) both;
+}
+
+.terminal-output {
+  animation: terminal-output 0.2s var(--at) both;
+}
+
+@keyframes terminal-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes terminal-output {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Raised, machined surface shared by the skill keys, diagrams and pipeline. */
+@utility device {
+  border: 1px solid var(--device-edge);
+  background: var(--device);
+  box-shadow: var(--device-shadow);
+}
+
+/* A recessed screen. */
+@utility well {
+  border: 1px solid var(--well-edge);
+  background: var(--well);
+  box-shadow: var(--well-shadow);
+}
+
+.tilt {
+  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.25s ease-out;
+}
+
+/* Text side of the hero: keeps words readable while the water stays visible. */
+@utility hero-shade {
+  background: linear-gradient(
+    to right in oklab,
+    color-mix(in srgb, var(--color-navy) 86%, transparent),
+    color-mix(in srgb, var(--color-navy) 80%, transparent) 38%,
+    color-mix(in srgb, var(--color-navy) 46%, transparent) 64%,
+    color-mix(in srgb, var(--color-navy) 14%, transparent) 84%,
+    transparent
+  );
+}
+
+/* Waves on the edges of sections. */
+.wave {
+  animation: wave linear infinite;
+}
+
+@keyframes wave {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+html[data-motion="paused"] :is(.wave, .packets) {
+  animation-play-state: paused;
+}
+
+/* Elements rise into place as they are scrolled to. Without support they are simply visible. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+
+    .draw-line {
+      transform-origin: top;
+      animation: draw-line linear both;
+      animation-timeline: view();
+      animation-range: entry 40% contain 55%;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: perspective(900px) translateY(3.5rem) translateZ(-120px) rotateX(16deg);
+  }
+}
+
+@keyframes draw-line {
+  from {
+    transform: scaleY(0);
+  }
+}
