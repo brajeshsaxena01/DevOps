@@ -20,7 +20,7 @@ export function Contact() {
               Let&apos;s build something reliable, scalable and impactful.
             </h2>
             <p className="mt-6 text-lg text-muted">
-              I am based in {profile.location} and available to join immediately.
+              I am based in {profile.location} and available to relocate and join immediately.
             </p>
             <a
               href={`mailto:${profile.email}`}

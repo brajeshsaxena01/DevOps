@@ -15,7 +15,7 @@ export const profile = {
   intro:
     "I deploy and secure infrastructure on AWS and OpenStack, from API gateways and GPU servers to the pipelines that ship to them.",
   location: "Patna, Bihar, India",
-  availability: "Available to join immediately",
+  availability: "Available to relocate and join immediately",
   email: "brajeshbuzz@gmail.com",
   phone: "+91-8340762814",
   links: {

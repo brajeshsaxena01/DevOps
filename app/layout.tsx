@@ -13,7 +13,7 @@ const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrai
 
 const title = `${profile.name} | ${profile.role}`;
 const description =
-  "DevOps engineer with 4+ years of experience across AWS, OpenStack, Linux, API gateways, CI/CD and security. Based in Patna, India and available to join immediately.";
+  "DevOps engineer with 4+ years of experience across AWS, OpenStack, Linux, API gateways, CI/CD and security. Based in Patna, India and available to relocate and join immediately.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
