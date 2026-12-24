@@ -19,7 +19,7 @@ npm run build
 
 ## Deploy
 
-Netlify reads `netlify.toml`: it runs `npm run build` and publishes `out/`. The contact form uses Netlify Forms.
+Netlify reads `netlify.toml`: it runs `npm run build` and publishes `out/`. The contact form sends email through EmailJS (`lib/emailjs.ts`), using the same account as my-portfolio.
 
 ## Notes
 

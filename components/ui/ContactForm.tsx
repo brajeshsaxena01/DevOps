@@ -2,10 +2,11 @@
 
 import { type CSSProperties, type FormEvent, useRef, useState } from "react";
 import { profile } from "@/data/profile";
+import { sendContactEmail } from "@/lib/emailjs";
 
 type Field = "name" | "email" | "message";
 type Errors = Partial<Record<Field, string>>;
-type Status = "idle" | "sending" | "sent" | "failed" | "local";
+type Status = "idle" | "sending" | "sent" | "failed";
 
 const fields: { name: Field; label: string; type?: string; autoComplete?: string }[] = [
   { name: "name", label: "Your name", autoComplete: "name" },
@@ -22,7 +23,7 @@ function validate(data: FormData): Errors {
   return errors;
 }
 
-/** Posts to Netlify Forms, which finds this form in the built HTML through data-netlify. */
+/** Sends the message by email through EmailJS. */
 export function ContactForm() {
   const form = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<Errors>({});
@@ -39,20 +40,20 @@ export function ContactForm() {
       form.current?.querySelector<HTMLElement>(`[name="${firstInvalid.name}"]`)?.focus();
       return;
     }
-    // A local server accepts the request but delivers nothing, so don't claim success.
-    if (["localhost", "127.0.0.1"].includes(window.location.hostname)) {
-      setStatus("local");
+    // Bots fill the hidden field; pretend it worked and send nothing.
+    if (String(data.get("company") ?? "")) {
+      setStatus("sent");
+      form.current?.reset();
       return;
     }
     setStatus("sending");
     try {
-      const body = new URLSearchParams();
-      data.forEach((value, key) => body.append(key, String(value)));
-      const response = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body });
-      if (!response.ok) throw new Error(String(response.status));
+      const value = (field: Field) => String(data.get(field) ?? "").trim();
+      await sendContactEmail({ name: value("name"), email: value("email"), message: value("message") });
       setStatus("sent");
       form.current?.reset();
-    } catch {
+    } catch (error) {
+      console.error(error);
       setStatus("failed");
     }
   };
@@ -60,16 +61,12 @@ export function ContactForm() {
   const messages: Partial<Record<Status, string>> = {
     sent: "Message sent. I'll reply by email.",
     failed: `The message wasn't sent. Please email ${profile.email} instead.`,
-    local: "The form is valid. Sending starts working once the site is on Netlify.",
   };
 
   return (
     <form
       ref={form}
       name="contact"
-      method="POST"
-      data-netlify="true"
-      data-netlify-honeypot="company"
       noValidate
       onSubmit={onSubmit}
       className="well rounded-2xl p-5 md:p-8"
