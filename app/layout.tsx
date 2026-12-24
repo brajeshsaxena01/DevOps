@@ -40,6 +40,7 @@ const structuredData = {
     jobTitle: profile.role,
     url: siteUrl,
     email: `mailto:${profile.email}`,
+    telephone: profile.phone,
     address: { "@type": "PostalAddress", addressLocality: "Patna", addressRegion: "Bihar", addressCountry: "IN" },
     worksFor: { "@type": "Organization", name: "Visioapps Technology Pvt Ltd" },
     sameAs: Object.values(profile.links),

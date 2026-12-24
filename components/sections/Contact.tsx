@@ -28,6 +28,14 @@ export function Contact() {
             >
               {profile.email}
             </a>
+            <p className="mt-4">
+              <a
+                href={`tel:${profile.phone.replace(/[^+\d]/g, "")}`}
+                className="inline-block font-display text-xl text-network underline decoration-network/40 underline-offset-8 transition-colors hover:decoration-network"
+              >
+                {profile.phone}
+              </a>
+            </p>
             <div className="mt-8">
               <ButtonLink href={profile.resume} download>Download resume</ButtonLink>
             </div>

@@ -17,6 +17,7 @@ export const profile = {
   location: "Patna, Bihar, India",
   availability: "Available to join immediately",
   email: "brajeshbuzz@gmail.com",
+  phone: "+91-8340762814",
   links: {
     linkedin: "https://www.linkedin.com/in/brajesh-saxena/",
     github: "https://github.com/brajeshsaxena01",
