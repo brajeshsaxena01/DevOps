@@ -124,7 +124,7 @@ export const projects: Project[] = [
       { problem: "SDK files are sensitive.", solution: "Encrypted file uploads and downloads." },
     ],
     outcome: "SDK distribution for both Android and iOS from one platform.",
-    stack: ["AWS", "Firebase", "Node.js", "Express", "React"],
+    stack: ["Node.js", "Express", "React", "Bootstrap", "Firebase"],
     diagram: [
       [{ name: "Role panels", note: "admin, employee, client" }],
       [{ name: "Web app", note: "React on Firebase", tone: "network" }],
