@@ -134,6 +134,5 @@ export const projects: Project[] = [
         { name: "iOS SDK", note: "encrypted files", tone: "automation" },
       ],
     ],
-    link: { label: "Visit louievoice.com", href: "https://louievoice.com/" },
   },
 ];
